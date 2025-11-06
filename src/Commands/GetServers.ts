@@ -2,6 +2,12 @@ import axios from "axios"
 import { Server } from "./../Objects/Server.js";
 import { AxiosResponse } from "axios";
 
+/**
+ * Retrieves all servers associated with the API key from the Pterodactyl panel
+ * @param {string} host - The Pterodactyl panel host URL
+ * @param {string} apikey - The API key for authentication
+ * @returns {Promise<Server[]|undefined>} Array of Server objects or undefined on error
+ */
 export async function GetServers(host: string, apikey: string) {
 	apikey = apikey.replace(" ", "").replace("Bearer", "")
 	var options = {

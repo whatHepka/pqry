@@ -1,6 +1,13 @@
 import axios from "axios"
 import { AxiosResponse } from "axios";
 
+/**
+ * Retrieves WebSocket credentials for a server
+ * @param {string} host - The Pterodactyl panel host URL
+ * @param {string} apikey - The API key for authentication
+ * @param {string} identifier - The server identifier
+ * @returns {Promise<Object|undefined>} WebSocket credentials object containing token and socket URL, or undefined on error
+ */
 export async function GetWebSocketCredentials(host: string, apikey: string, identifier: string) {
 	apikey = apikey.replace(" ", "").replace("Bearer", "")
 	var options = {

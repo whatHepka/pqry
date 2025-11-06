@@ -2,6 +2,14 @@ import axios from "axios"
 import { ApiKey } from "./../Objects/ApiKey.js";
 import { AxiosResponse } from "axios";
 
+/**
+ * Creates a new API key in the Pterodactyl panel
+ * @param {string} host - The Pterodactyl panel host URL
+ * @param {string} apikey - The API key for authentication
+ * @param {string} description - Description for the new API key
+ * @param {string[]} [allowed_ips] - Optional array of allowed IP addresses
+ * @returns {Promise<ApiKey|undefined>} The created ApiKey object or undefined on error
+ */
 export async function CreateApiKey(host: string, apikey: string, description: string, allowed_ips?: string[]) {
 	apikey = apikey.replace(" ", "").replace("Bearer", "")
 	var options = {

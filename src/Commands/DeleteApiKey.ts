@@ -1,6 +1,13 @@
 import axios from "axios"
 import { AxiosResponse } from "axios";
 
+/**
+ * Deletes an API key from the Pterodactyl panel
+ * @param {string} host - The Pterodactyl panel host URL
+ * @param {string} apikey - The API key for authentication
+ * @param {string} identifier - The API key identifier to delete
+ * @returns {Promise<string|undefined>} Success message or undefined on error
+ */
 export async function DeleteApiKey(host: string, apikey: string, identifier: string) {
 	apikey = apikey.replace(" ", "").replace("Bearer", "")
 	var options = {

@@ -2,6 +2,12 @@ import axios from "axios"
 import { ApiKey } from "./../Objects/ApiKey.js";
 import { AxiosResponse } from "axios";
 
+/**
+ * Retrieves all API keys for the account from the Pterodactyl panel
+ * @param {string} host - The Pterodactyl panel host URL
+ * @param {string} apikey - The API key for authentication
+ * @returns {Promise<ApiKey[]|undefined>} Array of ApiKey objects or undefined on error
+ */
 export async function GetApiKeys(host: string, apikey: string) {
 	apikey = apikey.replace(" ", "").replace("Bearer", "")
 	var options = {

@@ -2,6 +2,13 @@ import axios from "axios"
 import { AxiosResponse } from "axios";
 import { Backup } from "./../Objects/Backup.js";
 
+/**
+ * Retrieves all backups for a server
+ * @param {string} host - The Pterodactyl panel host URL
+ * @param {string} apikey - The API key for authentication
+ * @param {string} identifier - The server identifier
+ * @returns {Promise<Backup[]|undefined>} Array of Backup objects or undefined on error
+ */
 export async function GetBackups(host: string, apikey: string, identifier: string) {
 	apikey = apikey.replace(" ", "").replace("Bearer", "")
 	var options = {
